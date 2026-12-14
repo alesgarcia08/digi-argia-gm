@@ -3,33 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARGIA Instalación Conectada</title>
-  <!-- Tailwind CSS (estilos) desde la nube (CDN) -->
+  <title>ARGIA | Instalación Conectada</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <!-- CABECERA Y MENÚ (Sprint 1: añadid aquí los enlaces a vuestras páginas) -->
   <header class="bg-slate-900 text-white">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="font-bold text-lg">ARGIA <span class="text-amber-400">Instalación Conectada</span></a>
-      <nav class="text-sm text-slate-300">Menú en construcción</nav>
+    <div class="max-w-6xl mx-auto px-4 py-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="index.html" class="font-bold text-lg">
+          ARGIA <span class="text-amber-400">Instalación Conectada</span>
+        </a>
+        <button type="button" class="md:hidden inline-flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-white" aria-controls="menu-principal" aria-expanded="false">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          Menú
+        </button>
+        <nav id="menu-principal" class="hidden w-full flex-col gap-y-3 pt-2 text-sm text-slate-300 md:flex md:w-auto md:flex-row md:flex-wrap md:gap-x-4 md:gap-y-2 md:pt-0" aria-label="Menú principal">
+          <a href="index.html" class="text-amber-400" aria-current="page">Inicio</a>
+          <a href="nube.html" class="hover:text-white">La nube</a>
+          <a href="servicios.html" class="hover:text-white">Servicios</a>
+          <a href="partes.html" class="hover:text-white">Partes</a>
+          <a href="instalacion.html" class="hover:text-white">Instalación conectada</a>
+          <a href="tecnologias.html" class="hover:text-white">Tecnologías</a>
+          <a href="propuesta.html" class="hover:text-white">Propuesta</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <!-- CONTENIDO PROVISIONAL (Sprint 1: sustituidlo por vuestra portada) -->
-  <main class="flex-1 max-w-5xl mx-auto px-4 py-16">
-    <p class="uppercase tracking-widest text-sm text-slate-500">Instalaciones eléctricas desde 2001</p>
-    <h1 class="text-4xl font-bold mt-2">Bienvenido a la instalación conectada de ARGIA</h1>
-    <p class="mt-4 text-lg text-slate-600 max-w-2xl">
-      Esta web mostrará cómo la nube y las tecnologías digitales ayudan a una empresa instaladora:
-      partes de intervención digitales, cuadros eléctricos conectados y propuestas de mejora.
-    </p>
-    <p class="mt-8 text-xs text-slate-400">Página provisional de la plantilla de clase.</p>
+  <main class="flex-1">
+    <section class="relative overflow-hidden bg-slate-900 text-white">
+      <div class="absolute inset-0 opacity-10" aria-hidden="true"
+           style="background-image: linear-gradient(rgba(251,191,36,.45) 1px, transparent 1px), linear-gradient(90deg, rgba(251,191,36,.45) 1px, transparent 1px); background-size: 32px 32px;"></div>
+      <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div class="relative">
+          <p class="text-amber-400 font-semibold tracking-wide">ARGIA desde 2001</p>
+          <h1 class="text-4xl md:text-5xl font-bold mt-3 leading-tight">
+            Instalaciones eléctricas con mantenimiento conectado
+          </h1>
+          <p class="mt-5 text-lg text-slate-300 max-w-xl">
+            Combinamos el trabajo de nuestros técnicos con datos de la nube para detectar
+            averías antes y cuidar mejor cada instalación.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="instalacion.html"
+               class="inline-block bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg hover:bg-amber-300">
+              Ver la instalación piloto
+            </a>
+            <a href="nube.html"
+               class="inline-block border border-slate-500 px-5 py-3 rounded-lg font-bold hover:bg-slate-800">
+              Conocer la nube
+            </a>
+          </div>
+        </div>
+
+        <div class="relative bg-slate-800/95 border border-slate-700 rounded-2xl p-6 shadow-2xl">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm uppercase tracking-widest text-slate-400">Cliente piloto</p>
+              <h2 class="text-2xl font-bold mt-2">Panadería Industrial Gorbeia</h2>
+            </div>
+            <span class="shrink-0 rounded-full bg-emerald-400/15 border border-emerald-400/40 px-3 py-1 text-sm text-emerald-300">
+              Monitorizado
+            </span>
+          </div>
+          <dl class="mt-6 grid grid-cols-2 gap-4">
+            <div class="bg-slate-900 rounded-lg p-4">
+              <dt class="text-sm text-slate-400">Cuadros monitorizados</dt>
+              <dd class="text-3xl font-bold text-amber-400 mt-1">2</dd>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-4">
+              <dt class="text-sm text-slate-400">Potencia contratada</dt>
+              <dd class="text-3xl font-bold text-amber-400 mt-1">80 kW</dd>
+            </div>
+          </dl>
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-lg border border-slate-700 px-2 py-3">
+              <p class="text-xs text-slate-400">CGBT</p>
+              <p class="mt-1 text-sm font-bold">General</p>
+            </div>
+            <div class="rounded-lg border border-slate-700 px-2 py-3">
+              <p class="text-xs text-slate-400">CS-FRIO</p>
+              <p class="mt-1 text-sm font-bold">Frío</p>
+            </div>
+            <div class="rounded-lg border border-slate-700 px-2 py-3">
+              <p class="text-xs text-slate-400">Frecuencia</p>
+              <p class="mt-1 text-sm font-bold">15 min</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 py-12">
+      <h2 class="text-3xl font-bold">Qué hacemos</h2>
+      <p class="mt-3 text-slate-600 max-w-3xl">
+        ARGIA ofrece instalaciones y mantenimiento eléctrico en viviendas, comercios,
+        naves e industrias. Nuestro nuevo servicio añade información digital a los cuadros.
+      </p>
+
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <article class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <p class="text-3xl" aria-hidden="true">⚡</p>
+          <h3 class="text-xl font-bold mt-3">Instalaciones eléctricas</h3>
+          <p class="mt-2 text-slate-600">Diseño, montaje, certificación y puesta en marcha de instalaciones de baja tensión.</p>
+        </article>
+        <article class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <p class="text-3xl" aria-hidden="true">🛠️</p>
+          <h3 class="text-xl font-bold mt-3">Mantenimiento conectado</h3>
+          <p class="mt-2 text-slate-600">Medición remota de tensión, corriente, potencia y temperatura de bornes.</p>
+        </article>
+        <article class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <p class="text-3xl" aria-hidden="true">📋</p>
+          <h3 class="text-xl font-bold mt-3">Partes digitales</h3>
+          <p class="mt-2 text-slate-600">Intervenciones registradas en la nube para reducir retrasos y pérdidas de información.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-4 pb-12">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-wide text-amber-700">Clientes</p>
+          <h2 class="text-3xl font-bold mt-1">Instalaciones que atendemos</h2>
+        </div>
+        <p id="estado-clientes" class="text-sm text-slate-500" role="status">Cargando clientes...</p>
+      </div>
+      <div id="lista-clientes" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Las tarjetas se crean desde datos/clientes.csv -->
+      </div>
+    </section>
+
+    <section class="bg-amber-50 border-y border-amber-200">
+      <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div>
+          <p class="text-sm font-bold text-amber-700">Objetivo del proyecto</p>
+          <h2 class="text-2xl font-bold mt-1">¿Podemos evitar la próxima avería?</h2>
+        </div>
+        <p class="text-slate-700 max-w-2xl">
+          Analizamos los datos antes y después del incendio del borne del 3 de noviembre de 2026
+          para encontrar señales de aviso.
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer class="bg-slate-900 text-slate-400 text-xs text-center py-6">
     ARGIA Instalaciones Eléctricas S.L. · Empresa ficticia con fines educativos
   </footer>
+
+  <script src="js/cargar-clientes.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
